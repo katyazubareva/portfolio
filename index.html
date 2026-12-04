@@ -25,6 +25,9 @@
   >
 
   <script>
+    if (location.pathname.endsWith("/index.html")) {
+      history.replaceState(history.state, "", "./" + location.search + location.hash);
+    }
     document.documentElement.classList.add("js-intro");
   </script>
 
@@ -2153,7 +2156,7 @@
 
         <article class="project">
 
-          <a href="pages/medixy.html">
+          <a href="medixy/">
 
             <div class="project-card project-medixy">
 
@@ -2209,7 +2212,7 @@
 
         <article class="project">
 
-          <a href="pages/quickfront.html">
+          <a href="quickfront/">
 
             <div class="project-card project-quickfront">
 
@@ -2265,7 +2268,7 @@
 
         <article class="project">
 
-          <a href="pages/echo-blade.html">
+          <a href="echo-blade/">
 
             <div class="project-card project-sword">
 
@@ -2321,7 +2324,7 @@
 
         <article class="project">
 
-          <a href="pages/shunli.html">
+          <a href="shunli/">
 
             <div class="project-card project-shunli">
 

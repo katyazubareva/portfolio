@@ -17,22 +17,22 @@
   const DOCK_PROJECTS = [
     {
       name: "Medixy",
-      href: "pages/medixy.html",
+      href: "medixy/",
       icon: "assets/Medixy_icon.webp"
     },
     {
       name: "QuickFront",
-      href: "pages/quickfront.html",
+      href: "quickfront/",
       icon: "assets/QuickFront_icon.webp"
     },
     {
       name: "EchoBlade",
-      href: "pages/echo-blade.html",
+      href: "echo-blade/",
       icon: "assets/EchoBlade_icon.webp"
     },
     {
       name: "Shunli",
-      href: "pages/shunli.html",
+      href: "shunli/",
       icon: "assets/Shunli_icon.webp"
     }
   ];
@@ -87,7 +87,7 @@
     ${dockItem(
       {
         name: "Home",
-        href: "index.html",
+        href: "./",
         icon: "assets/Home_icon.webp"
       },
       "dock-home"
