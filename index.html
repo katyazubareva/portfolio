@@ -1924,22 +1924,74 @@
 
     .award-card {
       display: grid;
-      grid-template-columns: minmax(0, 235px) 1fr;
-      gap: clamp(24px, 5vw, 72px);
-      align-items: center;
-      padding: clamp(20px, 4vw, 54px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+      overflow: hidden;
       background: var(--white);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
     }
-    .award-card img { display: block; width: 100%; height: auto; }
-    .award-copy { max-width: 60ch; }
-    .award-copy h3 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.035em; }
-    .award-copy p { margin: 8px 0 20px; line-height: 1.5; }
-    .award-copy time { display: block; color: var(--gray); margin-bottom: 16px; }
-    .award-copy a { text-decoration: underline; text-underline-offset: .2em; }
-    @media (max-width: 640px) {
+
+    .award-copy {
+      align-self: center;
+      padding: clamp(24px, 5vw, 72px);
+    }
+
+    .award-meta {
+      margin-bottom: 20px;
+      color: #a42621;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    .award-copy h3 {
+      font-size: clamp(38px, 6vw, 88px);
+      font-weight: 700;
+      letter-spacing: -.075em;
+      line-height: .96;
+      text-wrap: balance;
+    }
+
+    .award-description {
+      max-width: 39ch;
+      margin: 20px 0 26px;
+      color: #545459;
+      font-size: clamp(16px, 1.6vw, 20px);
+      line-height: 1.55;
+    }
+
+    .award-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .75em;
+      padding: 12px 17px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--white);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    .award-link:hover { background: #a42621; }
+    .award-link:focus-visible { outline: 2px solid #a42621; outline-offset: 4px; }
+
+    .award-art {
+      display: grid;
+      place-items: center;
+      padding: clamp(28px, 5vw, 68px);
+      background: radial-gradient(ellipse at 42% 28%, #ffe1d8, #f8b2a7);
+    }
+
+    .award-art img {
+      width: min(100%, 235px);
+      height: auto;
+      border-radius: 5px;
+      box-shadow: 0 18px 40px rgba(111, 32, 24, .24);
+      transform: rotate(4deg);
+    }
+
+    @media (max-width: 680px) {
       .award-card { grid-template-columns: 1fr; }
-      .award-card img { max-width: 220px; }
+      .award-art img { width: min(100%, 190px); }
     }
   </style>
 </head>
@@ -2585,25 +2637,23 @@
 
 
 
-    <section class="section" id="awards" aria-labelledby="award-title">
+    <section class="section" id="awards" lang="en" aria-labelledby="award-title">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title" id="award-title"><span lang="en">Awards</span> / Награды</h2>
+          <h2 class="section-title" id="award-title">Awards</h2>
         </div>
         <article class="award-card">
-          <img src="assets/alfa-future-award.png" width="607" height="853"
-               loading="lazy" alt="Диплом Екатерины Зубаревой в номинации «Скорость света»">
           <div class="award-copy">
-            <time datetime="2026-11-29">29.11.2026</time>
-            <div lang="en">
-              <h3>Speed of Light</h3>
-              <p>At the Alfa Future Hackathon, our team won the “Speed of Light” award for making the fastest progress between project checkpoints.</p>
-            </div>
-            <div lang="ru">
-              <h3>Скорость света</h3>
-              <p>На хакатоне «Альфа-Будущее» наша команда победила в специальной номинации «Скорость света» за самый быстрый прогресс в работе над решением между чекпоинтами.</p>
-            </div>
-            <a href="assets/alfa-future-award.pdf"><span lang="en">View certificate</span> / Открыть диплом (PDF)</a>
+            <p class="award-meta">Alfa Future Hackathon · <time datetime="2026-11-29">November 2026</time></p>
+            <h3>Speed of Light</h3>
+            <p class="award-description">Our team won this special award for making the fastest progress on our solution between hackathon checkpoints.</p>
+            <a class="award-link" href="assets/alfa-future-award.pdf" hreflang="ru">
+              View certificate (PDF) <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="award-art">
+            <img src="assets/alfa-future-award.png" width="607" height="853"
+                 loading="lazy" alt="Speed of Light award certificate issued to Ekaterina Zubareva">
           </div>
         </article>
       </div>
