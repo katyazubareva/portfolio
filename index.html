@@ -1921,6 +1921,26 @@
       }
     }
 
+
+    .award-card {
+      display: grid;
+      grid-template-columns: minmax(0, 235px) 1fr;
+      gap: clamp(24px, 5vw, 72px);
+      align-items: center;
+      padding: clamp(20px, 4vw, 54px);
+      background: var(--white);
+      border-radius: var(--radius);
+    }
+    .award-card img { display: block; width: 100%; height: auto; }
+    .award-copy { max-width: 60ch; }
+    .award-copy h3 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.035em; }
+    .award-copy p { margin: 8px 0 20px; line-height: 1.5; }
+    .award-copy time { display: block; color: var(--gray); margin-bottom: 16px; }
+    .award-copy a { text-decoration: underline; text-underline-offset: .2em; }
+    @media (max-width: 640px) {
+      .award-card { grid-template-columns: 1fr; }
+      .award-card img { max-width: 220px; }
+    }
   </style>
 </head>
 
@@ -2564,6 +2584,30 @@
     </section>
 
 
+
+    <section class="section" id="awards" aria-labelledby="award-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="award-title"><span lang="en">Awards</span> / Награды</h2>
+        </div>
+        <article class="award-card">
+          <img src="assets/alfa-future-award.png" width="607" height="853"
+               loading="lazy" alt="Диплом Екатерины Зубаревой в номинации «Скорость света»">
+          <div class="award-copy">
+            <time datetime="2026-11-29">29.11.2026</time>
+            <div lang="en">
+              <h3>Speed of Light</h3>
+              <p>At the Alfa Future Hackathon, our team won the “Speed of Light” award for making the fastest progress between project checkpoints.</p>
+            </div>
+            <div lang="ru">
+              <h3>Скорость света</h3>
+              <p>На хакатоне «Альфа-Будущее» наша команда победила в специальной номинации «Скорость света» за самый быстрый прогресс в работе над решением между чекпоинтами.</p>
+            </div>
+            <a href="assets/alfa-future-award.pdf"><span lang="en">View certificate</span> / Открыть диплом (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <!-- ======================================================
          CONTACT
