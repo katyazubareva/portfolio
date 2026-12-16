@@ -1339,31 +1339,26 @@
       margin-bottom: clamp(18px, 3vw, 32px);
     }
 
-    .writing-list,
-    .experience-list {
+    .writing-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--detail-gutter);
       list-style: none;
     }
 
-    .writing-entry,
-    .experience-entry {
+    .writing-entry {
       padding-top: 16px;
       border-top: 1px solid var(--line);
     }
 
     .writing-topic,
-    .writing-status,
-    .experience-meta,
-    .experience-summary {
+    .writing-status {
       color: var(--gray);
       font-size: 14px;
       line-height: 1.4;
     }
 
-    .writing-entry h3,
-    .experience-entry h3 {
+    .writing-entry h3 {
       max-width: 29ch;
       margin-top: 8px;
       font-size: clamp(20px, 2.15vw, 32px);
@@ -1372,14 +1367,8 @@
       letter-spacing: -.035em;
     }
 
-    .experience-summary {
-      max-width: 48ch;
-      margin-top: 8px;
-    }
-
     @media (max-width: 600px) {
-      .writing-list,
-      .experience-list {
+      .writing-list {
         grid-template-columns: 1fr;
       }
     }
@@ -1838,14 +1827,14 @@
     }
 
 
-    .certificate-list {
+    .detail-list {
       border-top: 1px solid var(--line);
       list-style: none;
     }
 
-    .certificate-row {
+    .detail-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) max-content 64px;
+      grid-template-columns: minmax(0, 1fr) max-content;
       align-items: center;
       gap: clamp(12px, 3vw, 40px);
       padding: 22px 0;
@@ -1853,17 +1842,22 @@
       font-size: 14px;
     }
 
-    .certificate-name {
+    .certificate-row {
+      grid-template-columns: minmax(0, 1fr) max-content 64px;
+    }
+
+    .detail-name {
+      font: inherit;
       font-weight: 500;
     }
 
-    .certificate-meta {
+    .detail-meta {
       color: var(--gray);
       font-variant-numeric: tabular-nums;
       text-align: right;
     }
 
-    .certificate-issuer {
+    .detail-description {
       display: block;
       margin-top: 4px;
       color: var(--gray);
@@ -1878,12 +1872,16 @@
     }
 
     @media (max-width: 600px) {
-      .certificate-row {
-        grid-template-columns: minmax(0, 1fr) auto;
+      .detail-row {
+        grid-template-columns: minmax(0, 1fr);
         gap: 4px 12px;
       }
 
-      .certificate-meta {
+      .certificate-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .detail-meta {
         grid-row: 2;
         text-align: left;
       }
@@ -2442,31 +2440,41 @@
           <h2 class="section-title" id="experience-title">Experience</h2>
         </div>
 
-        <ul class="experience-list reveal">
-          <li class="experience-entry">
-            <p class="experience-meta">ML Engineer · <time datetime="2026-10">Oct 2026</time>–Present</p>
-            <h3>Skytech LLC</h3>
-            <p class="experience-summary">Working on applied machine learning.</p>
+        <ul class="detail-list reveal">
+          <li class="detail-row">
+            <div>
+              <h3 class="detail-name">Skytech OOO · ML Engineer</h3>
+              <p class="detail-description">Working on applied machine learning.</p>
+            </div>
+            <p class="detail-meta"><time datetime="2026-10">Oct 2026</time>–Present</p>
           </li>
-          <li class="experience-entry">
-            <p class="experience-meta">ML Engineer · <time datetime="2024">2024</time>–Present</p>
-            <h3>Freelance</h3>
-            <p class="experience-summary">Prototype ML workflows, evaluate model outputs, and integrate models with Python APIs.</p>
+          <li class="detail-row">
+            <div>
+              <h3 class="detail-name">Freelance · ML Engineer</h3>
+              <p class="detail-description">Prototype ML workflows, evaluate model outputs, and integrate models with Python APIs.</p>
+            </div>
+            <p class="detail-meta"><time datetime="2024">2024</time>–Present</p>
           </li>
-          <li class="experience-entry">
-            <p class="experience-meta">ML Engineer · <time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
-            <h3>Shunli App</h3>
-            <p class="experience-summary">Developed ML components for adaptive learning, worked on personalized content recommendations, and integrated models into the backend via APIs.</p>
+          <li class="detail-row">
+            <div>
+              <h3 class="detail-name">Shunli App · ML Engineer</h3>
+              <p class="detail-description">Developed ML components for adaptive learning, worked on personalized content recommendations, and integrated models into the backend via APIs.</p>
+            </div>
+            <p class="detail-meta"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
           </li>
-          <li class="experience-entry">
-            <p class="experience-meta">AI/ML Evaluation Specialist · <time datetime="2025">2025</time></p>
-            <h3>Skolkovo &amp; Sber</h3>
-            <p class="experience-summary">Designed test tasks and datasets for AI model evaluation and analyzed the correctness of model responses.</p>
+          <li class="detail-row">
+            <div>
+              <h3 class="detail-name">Skolkovo &amp; Sber · AI/ML Evaluation Specialist</h3>
+              <p class="detail-description">Designed test tasks and datasets for AI model evaluation and analyzed the correctness of model responses.</p>
+            </div>
+            <p class="detail-meta"><time datetime="2025">2025</time></p>
           </li>
-          <li class="experience-entry">
-            <p class="experience-meta">Backend Developer · <time datetime="2022">2022</time>–<time datetime="2025">2025</time></p>
-            <h3>ITMO University</h3>
-            <p class="experience-summary">Built a Python and FastAPI Telegram bot for course materials and notifications, and set up CI/CD for automated deployment.</p>
+          <li class="detail-row">
+            <div>
+              <h3 class="detail-name">ITMO University · Backend Developer</h3>
+              <p class="detail-description">Built a Python and FastAPI Telegram bot for course materials and notifications, and set up CI/CD for automated deployment.</p>
+            </div>
+            <p class="detail-meta"><time datetime="2022">2022</time>–<time datetime="2025">2025</time></p>
           </li>
         </ul>
       </div>
@@ -2480,58 +2488,58 @@
           <h2 class="section-title" id="certificates-title">Certificates &amp; Competitions</h2>
         </div>
 
-        <ul class="certificate-list">
-          <li class="certificate-row">
+        <ul class="detail-list">
+          <li class="detail-row certificate-row">
             <div>
-              <span class="certificate-name">Predicting Airline Satisfaction</span>
-              <span class="certificate-issuer">Kaggle · 589 of 3,734 teams</span>
+              <span class="detail-name">Predicting Airline Satisfaction</span>
+              <span class="detail-description">Kaggle · 589 of 3,734 teams</span>
             </div>
-            <span class="certificate-meta">Top 16%</span>
+            <span class="detail-meta">Top 16%</span>
             <a class="certificate-link" href="https://www.kaggle.com/competitions/playground-series-s6e10/leaderboard"
                aria-label="View the Predicting Airline Satisfaction leaderboard">Results <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="certificate-row">
+          <li class="detail-row certificate-row">
             <div>
-              <span class="certificate-name">ARC Prize 2026 – ARC-AGI-2</span>
-              <span class="certificate-issuer">Kaggle · 1,212 of 3,543 teams</span>
+              <span class="detail-name">ARC Prize 2026 – ARC-AGI-2</span>
+              <span class="detail-description">Kaggle · 1,212 of 3,543 teams</span>
             </div>
-            <span class="certificate-meta">Top 34.2%</span>
+            <span class="detail-meta">Top 34.2%</span>
             <a class="certificate-link" href="https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard"
                aria-label="View the ARC Prize 2026 ARC-AGI-2 leaderboard">Results <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="certificate-row">
+          <li class="detail-row certificate-row">
             <div>
-              <span class="certificate-name">Avito ML Cup 2026</span>
-              <span class="certificate-issuer">Participant · Personalized Ranking</span>
+              <span class="detail-name">Avito ML Cup 2026</span>
+              <span class="detail-description">Participant · Personalized Ranking</span>
             </div>
-            <time class="certificate-meta" datetime="2026-12-09">Dec 2026</time>
+            <time class="detail-meta" datetime="2026-12-09">Dec 2026</time>
             <a class="certificate-link" href="https://ods.ai/competitions/avitotechrecsys2026"
                aria-label="View the Avito ML Cup 2026 Personalized Ranking competition">Details <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="certificate-row">
+          <li class="detail-row certificate-row">
             <div>
-              <span class="certificate-name">Changellenge &gt;&gt; Cup Moscow 2026</span>
-              <span class="certificate-issuer">Participant · Business Case Competition</span>
+              <span class="detail-name">Changellenge &gt;&gt; Cup Moscow 2026</span>
+              <span class="detail-description">Participant · Business Case Competition</span>
             </div>
-            <time class="certificate-meta" datetime="2026-12-07">Dec 2026</time>
+            <time class="detail-meta" datetime="2026-12-07">Dec 2026</time>
             <a class="certificate-link" href="assets/changellenge-cup-moscow-2026-diploma.pdf" hreflang="ru"
                aria-label="View the Changellenge Cup Moscow 2026 participation diploma (PDF)">PDF <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="certificate-row">
+          <li class="detail-row certificate-row">
             <div>
-              <span class="certificate-name">AI Analytics Week</span>
-              <span class="certificate-issuer">Yandex School of Data Analysis</span>
+              <span class="detail-name">AI Analytics Week</span>
+              <span class="detail-description">Yandex School of Data Analysis</span>
             </div>
-            <time class="certificate-meta" datetime="2026-11-27">Nov 2026</time>
+            <time class="detail-meta" datetime="2026-11-27">Nov 2026</time>
             <a class="certificate-link" href="assets/yandex-ai-analytics-week-certificate.pdf"
                aria-label="View AI Analytics Week certificate (PDF)">PDF <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="certificate-row">
+          <li class="detail-row certificate-row">
             <div>
-              <span class="certificate-name">Speed of Light Award</span>
-              <span class="certificate-issuer">Alfa Future Hackathon</span>
+              <span class="detail-name">Speed of Light Award</span>
+              <span class="detail-description">Alfa Future Hackathon</span>
             </div>
-            <time class="certificate-meta" datetime="2026-11-29">Nov 2026</time>
+            <time class="detail-meta" datetime="2026-11-29">Nov 2026</time>
             <a class="certificate-link" href="assets/alfa-future-award.pdf" hreflang="ru"
                aria-label="View Speed of Light award certificate (PDF)">PDF <span aria-hidden="true">↗</span></a>
           </li>
