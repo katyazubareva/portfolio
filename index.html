@@ -1357,7 +1357,7 @@
 
     .writing-topic,
     .writing-status,
-    .experience-company,
+    .experience-role,
     .experience-date {
       color: var(--gray);
       font-size: 14px;
@@ -1374,29 +1374,28 @@
     }
 
     .experience-list {
-      border-top: 1px solid var(--line);
+      display: grid;
+      gap: clamp(18px, 2.5vw, 28px);
+      padding-block: clamp(18px, 2.5vw, 28px);
+      border-block: 1px solid var(--line);
     }
 
     .experience-entry {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) max-content;
       align-items: baseline;
       column-gap: var(--detail-gutter);
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
+    }
+
+    .experience-company {
+      font-size: clamp(17px, 1.6vw, 20px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -.015em;
     }
 
     .experience-role {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .experience-details {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) max-content;
-      align-items: baseline;
-      column-gap: 12px;
+      margin-top: 3px;
     }
 
     .experience-date {
@@ -1407,12 +1406,6 @@
     @media (max-width: 600px) {
       .writing-list {
         grid-template-columns: 1fr;
-      }
-
-      .experience-entry {
-        grid-template-columns: 1fr;
-        row-gap: 4px;
-        padding: 14px 0;
       }
     }
 
@@ -1982,7 +1975,7 @@
         About
       </a>
 
-      <a href="#writing" data-section="writing">Writing</a>
+      <a href="#writing" data-section="writing">Articles</a>
 
       <a
         href="#experience"
@@ -2447,7 +2440,7 @@
     <section class="section portfolio-detail" id="writing" aria-labelledby="writing-title">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title" id="writing-title">Writing</h2>
+          <h2 class="section-title" id="writing-title">Articles</h2>
           <span class="writing-status">Coming soon</span>
         </div>
 
@@ -2476,32 +2469,32 @@
 
         <ul class="experience-list reveal">
           <li class="experience-entry">
-            <h3 class="experience-role">ML Engineer</h3>
-            <div class="experience-details">
-              <p class="experience-company">Freelance</p>
-              <p class="experience-date"><time datetime="2024">2024</time>–Present</p>
+            <div>
+              <h3 class="experience-company">Freelance</h3>
+              <p class="experience-role">ML Engineer</p>
             </div>
+            <p class="experience-date"><time datetime="2024">2024</time>–Present</p>
           </li>
           <li class="experience-entry">
-            <h3 class="experience-role">ML Engineer</h3>
-            <div class="experience-details">
-              <p class="experience-company">Shunli App</p>
-              <p class="experience-date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
+            <div>
+              <h3 class="experience-company">Shunli App</h3>
+              <p class="experience-role">ML Engineer</p>
             </div>
+            <p class="experience-date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
           </li>
           <li class="experience-entry">
-            <h3 class="experience-role">AI/ML Evaluation Specialist</h3>
-            <div class="experience-details">
-              <p class="experience-company">Skolkovo &amp; Sber</p>
-              <p class="experience-date"><time datetime="2025">2025</time></p>
+            <div>
+              <h3 class="experience-company">Skolkovo &amp; Sber</h3>
+              <p class="experience-role">AI/ML Evaluation Specialist</p>
             </div>
+            <p class="experience-date"><time datetime="2025">2025</time></p>
           </li>
           <li class="experience-entry">
-            <h3 class="experience-role">Backend Developer</h3>
-            <div class="experience-details">
-              <p class="experience-company">ITMO University</p>
-              <p class="experience-date"><time datetime="2022">2022</time>–<time datetime="2025">2025</time></p>
+            <div>
+              <h3 class="experience-company">ITMO University</h3>
+              <p class="experience-role">Backend Developer</p>
             </div>
+            <p class="experience-date"><time datetime="2022">2022</time>–<time datetime="2025">2025</time></p>
           </li>
         </ul>
       </div>
