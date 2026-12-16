@@ -1341,30 +1341,29 @@
 
     .writing-list,
     .experience-list {
-      list-style: none;
-    }
-
-    .writing-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--detail-gutter);
+      list-style: none;
     }
 
-    .writing-entry {
+    .writing-entry,
+    .experience-entry {
       padding-top: 16px;
       border-top: 1px solid var(--line);
     }
 
     .writing-topic,
     .writing-status,
-    .experience-role,
-    .experience-date {
+    .experience-meta,
+    .experience-summary {
       color: var(--gray);
       font-size: 14px;
       line-height: 1.4;
     }
 
-    .writing-entry h3 {
+    .writing-entry h3,
+    .experience-entry h3 {
       max-width: 29ch;
       margin-top: 8px;
       font-size: clamp(20px, 2.15vw, 32px);
@@ -1373,38 +1372,14 @@
       letter-spacing: -.035em;
     }
 
-    .experience-list {
-      display: grid;
-      gap: clamp(18px, 2.5vw, 28px);
-      padding-block: clamp(18px, 2.5vw, 28px);
-      border-block: 1px solid var(--line);
-    }
-
-    .experience-entry {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) max-content;
-      align-items: baseline;
-      column-gap: var(--detail-gutter);
-    }
-
-    .experience-company {
-      font-size: clamp(17px, 1.6vw, 20px);
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: -.015em;
-    }
-
-    .experience-role {
-      margin-top: 3px;
-    }
-
-    .experience-date {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
+    .experience-summary {
+      max-width: 48ch;
+      margin-top: 8px;
     }
 
     @media (max-width: 600px) {
-      .writing-list {
+      .writing-list,
+      .experience-list {
         grid-template-columns: 1fr;
       }
     }
@@ -2469,32 +2444,29 @@
 
         <ul class="experience-list reveal">
           <li class="experience-entry">
-            <div>
-              <h3 class="experience-company">Freelance</h3>
-              <p class="experience-role">ML Engineer</p>
-            </div>
-            <p class="experience-date"><time datetime="2024">2024</time>–Present</p>
+            <p class="experience-meta">ML Engineer · <time datetime="2026-10">Oct 2026</time>–Present</p>
+            <h3>Skytech LLC</h3>
+            <p class="experience-summary">Working on applied machine learning.</p>
           </li>
           <li class="experience-entry">
-            <div>
-              <h3 class="experience-company">Shunli App</h3>
-              <p class="experience-role">ML Engineer</p>
-            </div>
-            <p class="experience-date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
+            <p class="experience-meta">ML Engineer · <time datetime="2024">2024</time>–Present</p>
+            <h3>Freelance</h3>
+            <p class="experience-summary">Prototype ML workflows, evaluate model outputs, and integrate models with Python APIs.</p>
           </li>
           <li class="experience-entry">
-            <div>
-              <h3 class="experience-company">Skolkovo &amp; Sber</h3>
-              <p class="experience-role">AI/ML Evaluation Specialist</p>
-            </div>
-            <p class="experience-date"><time datetime="2025">2025</time></p>
+            <p class="experience-meta">ML Engineer · <time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
+            <h3>Shunli App</h3>
+            <p class="experience-summary">Developed ML components for adaptive learning, worked on personalized content recommendations, and integrated models into the backend via APIs.</p>
           </li>
           <li class="experience-entry">
-            <div>
-              <h3 class="experience-company">ITMO University</h3>
-              <p class="experience-role">Backend Developer</p>
-            </div>
-            <p class="experience-date"><time datetime="2022">2022</time>–<time datetime="2025">2025</time></p>
+            <p class="experience-meta">AI/ML Evaluation Specialist · <time datetime="2025">2025</time></p>
+            <h3>Skolkovo &amp; Sber</h3>
+            <p class="experience-summary">Designed test tasks and datasets for AI model evaluation and analyzed the correctness of model responses.</p>
+          </li>
+          <li class="experience-entry">
+            <p class="experience-meta">Backend Developer · <time datetime="2022">2022</time>–<time datetime="2025">2025</time></p>
+            <h3>ITMO University</h3>
+            <p class="experience-summary">Built a Python and FastAPI Telegram bot for course materials and notifications, and set up CI/CD for automated deployment.</p>
           </li>
         </ul>
       </div>
