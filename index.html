@@ -1331,38 +1331,38 @@
 
 
     .writing-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 24px);
       list-style: none;
-      border-top: 1px solid var(--line);
     }
 
     .writing-entry {
-      display: grid;
-      grid-template-columns: minmax(100px, 1fr) 4fr;
-      gap: 20px;
-      align-items: baseline;
-      padding: clamp(24px, 4vw, 46px) 0;
-      border-bottom: 1px solid var(--line);
+      padding: clamp(20px, 3vw, 36px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
     }
 
     .writing-topic {
       color: var(--gray);
-      font: 700 13px "Silkscreen", monospace;
+      font-size: 13px;
+      font-weight: 500;
     }
 
     .writing-entry h3 {
       max-width: 29ch;
-      font-size: clamp(24px, 3.5vw, 46px);
-      line-height: 1.08;
-      letter-spacing: -.045em;
-      font-weight: 500;
+      margin-top: 12px;
+      font-size: clamp(21px, 2.5vw, 32px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -.035em;
       text-wrap: balance;
     }
 
-    @media (max-width: 600px) {
-      .writing-entry {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
+    .writing-status {
+      color: var(--gray);
+      font-size: 14px;
     }
 
     /* =========================================================
@@ -1370,65 +1370,70 @@
     ========================================================= */
 
     .experience-list {
-      border-top:
-        1px solid var(--line);
+      --timeline-indent: clamp(18px, 3vw, 32px);
+      max-width: 720px;
+      margin-left: 4px;
+      padding-left: var(--timeline-indent);
+      border-left: 1px solid var(--line);
+      list-style: none;
     }
 
-    .experience-row {
+    .experience-entry {
+      position: relative;
       display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 4px 24px;
+      padding-bottom: 24px;
+    }
 
-      grid-template-columns:
-        130px
-        1fr
-        auto;
+    .experience-entry:last-child {
+      padding-bottom: 0;
+    }
 
-      gap: 40px;
+    .experience-entry::before {
+      position: absolute;
+      top: .55em;
+      left: calc(-1 * var(--timeline-indent) - 4px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gray);
+      content: "";
+    }
 
-      align-items: center;
+    .experience-role {
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
 
-      padding: 22px 0;
-
-      border-bottom:
-        1px solid var(--line);
-
+    .experience-company,
+    .experience-date {
+      color: var(--gray);
       font-size: 14px;
     }
 
     .experience-date {
-      color: var(--gray);
+      grid-column: 2;
+      grid-row: 1;
+      font-variant-numeric: tabular-nums;
     }
 
-    .experience-role {
-      font-weight: 500;
-    }
+    @media (max-width: 600px) {
+      .writing-list {
+        grid-template-columns: 1fr;
+      }
 
-    .experience-company {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
+      .experience-entry {
+        grid-template-columns: 1fr;
+      }
 
-      gap: 14px;
-
-      color: var(--gray);
-    }
-
-    /* Square pixel logos, drawn on a 16x16 grid and shown at
-       exactly 2x so every pixel stays crisp. */
-    .exp-pixels {
-      display: flex;
-
-      gap: 6px;
-
-      flex: 0 0 auto;
-    }
-
-    .exp-pixel {
-      width: 32px;
-      height: 32px;
-
-      image-rendering: pixelated;
-
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
+      .experience-date {
+        grid-column: auto;
+        grid-row: auto;
+      }
     }
 
 
@@ -1812,23 +1817,6 @@
       }
 
 
-      /* EXPERIENCE */
-
-      .experience-row {
-        grid-template-columns:
-          80px
-          1fr;
-
-        gap: 15px;
-      }
-
-      .experience-company {
-        grid-column: 2;
-
-        justify-content: flex-start;
-      }
-
-
       /* CONTACT */
 
       .contact {
@@ -1903,12 +1891,26 @@
 
 
     .certificate-list {
+      border-top: 1px solid var(--line);
       list-style: none;
     }
 
     .certificate-row {
+      display: grid;
       grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
       gap: clamp(12px, 3vw, 40px);
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .certificate-name {
+      font-weight: 500;
+    }
+
+    .certificate-date {
+      color: var(--gray);
     }
 
     .certificate-issuer {
@@ -1930,7 +1932,7 @@
         gap: 4px 12px;
       }
 
-      .certificate-row .experience-date {
+      .certificate-date {
         grid-row: 2;
       }
 
@@ -2462,7 +2464,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title" id="writing-title">Writing</h2>
-          <span class="section-number">Coming soon</span>
+          <span class="writing-status">Coming soon</span>
         </div>
 
         <ul class="writing-list reveal">
@@ -2482,106 +2484,35 @@
          EXPERIENCE
     ====================================================== -->
 
-    <section
-      class="section"
-      id="experience"
-    >
-
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-
-
         <div class="section-header">
-
-          <h2 class="section-title">
-            Experience
-          </h2>
-
-          <span class="section-number">
-            2022 — 2026
-          </span>
-
+          <h2 class="section-title" id="experience-title">Experience</h2>
         </div>
 
-
-        <div class="experience-list reveal">
-
-
-          <div class="experience-row">
-
-            <div class="experience-date">
-              2024 — now
-            </div>
-
-            <div class="experience-role">
-              ML Engineer
-            </div>
-
-            <div class="experience-company">
-              <span>Freelance</span>
-              <span class="exp-pixels" aria-hidden="true"><img class="exp-pixel" src="assets/pixel/freelance.png?v=2" alt="" width="32" height="32"></span>
-            </div>
-
-          </div>
-
-
-          <div class="experience-row">
-
-            <div class="experience-date">
-              2025 — 2026
-            </div>
-
-            <div class="experience-role">
-              ML Engineer
-            </div>
-
-            <div class="experience-company">
-              <span>Shunli App</span>
-              <span class="exp-pixels" aria-hidden="true"><img class="exp-pixel" src="assets/pixel/shunli.png?v=2" alt="" width="32" height="32"></span>
-            </div>
-
-          </div>
-
-
-          <div class="experience-row">
-
-            <div class="experience-date">
-              2025 — 2025
-            </div>
-
-            <div class="experience-role">
-              AI/ML Evaluation Specialist
-            </div>
-
-            <div class="experience-company">
-              <span>Skolkovo &amp; Sber</span>
-              <span class="exp-pixels" aria-hidden="true"><img class="exp-pixel" src="assets/pixel/skolkovo.png?v=2" alt="" width="32" height="32"><img class="exp-pixel" src="assets/pixel/sber.png" alt="" width="32" height="32"></span>
-            </div>
-
-          </div>
-
-
-          <div class="experience-row">
-
-            <div class="experience-date">
-              2022 — 2025
-            </div>
-
-            <div class="experience-role">
-              Backend developer
-            </div>
-
-            <div class="experience-company">
-              <span>ITMO University</span>
-              <span class="exp-pixels" aria-hidden="true"><img class="exp-pixel" src="assets/pixel/itmo.png?v=2" alt="" width="32" height="32"></span>
-            </div>
-
-          </div>
-
-
-        </div>
-
+        <ul class="experience-list reveal">
+          <li class="experience-entry">
+            <h3 class="experience-role">ML Engineer</h3>
+            <p class="experience-company">Freelance</p>
+            <p class="experience-date"><time datetime="2024">2024</time>–Present</p>
+          </li>
+          <li class="experience-entry">
+            <h3 class="experience-role">ML Engineer</h3>
+            <p class="experience-company">Shunli App</p>
+            <p class="experience-date"><time datetime="2025">2025</time>–<time datetime="2026">2026</time></p>
+          </li>
+          <li class="experience-entry">
+            <h3 class="experience-role">AI/ML Evaluation Specialist</h3>
+            <p class="experience-company">Skolkovo &amp; Sber</p>
+            <p class="experience-date"><time datetime="2025">2025</time></p>
+          </li>
+          <li class="experience-entry">
+            <h3 class="experience-role">Backend Developer</h3>
+            <p class="experience-company">ITMO University</p>
+            <p class="experience-date"><time datetime="2022">2022</time>–<time datetime="2025">2025</time></p>
+          </li>
+        </ul>
       </div>
-
     </section>
 
 
@@ -2592,22 +2523,22 @@
           <h2 class="section-title" id="certificates-title">Certificates</h2>
         </div>
 
-        <ul class="experience-list certificate-list">
-          <li class="experience-row certificate-row">
+        <ul class="certificate-list">
+          <li class="certificate-row">
             <div>
-              <span class="experience-role">AI Analytics Week</span>
+              <span class="certificate-name">AI Analytics Week</span>
               <span class="certificate-issuer">Yandex School of Data Analysis</span>
             </div>
-            <time class="experience-date" datetime="2026-11-27">Nov 2026</time>
+            <time class="certificate-date" datetime="2026-11-27">Nov 2026</time>
             <a class="certificate-link" href="assets/yandex-ai-analytics-week-certificate.pdf"
                aria-label="View AI Analytics Week certificate (PDF)">PDF <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="experience-row certificate-row">
+          <li class="certificate-row">
             <div>
-              <span class="experience-role">Speed of Light Award</span>
+              <span class="certificate-name">Speed of Light Award</span>
               <span class="certificate-issuer">Alfa Future Hackathon</span>
             </div>
-            <time class="experience-date" datetime="2026-11-29">Nov 2026</time>
+            <time class="certificate-date" datetime="2026-11-29">Nov 2026</time>
             <a class="certificate-link" href="assets/alfa-future-award.pdf" hreflang="ru"
                aria-label="View Speed of Light award certificate (PDF)">PDF <span aria-hidden="true">↗</span></a>
           </li>
